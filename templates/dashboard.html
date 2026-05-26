@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Dashboard</h2>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card text-center">
+
+            <div class="card-body">
+
+                <h6>Total Bugs</h6>
+
+                <h1>{{ total_bugs }}</h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card text-center">
+
+            <div class="card-body">
+
+                <h6>Open Bugs</h6>
+
+                <h1>{{ open_bugs }}</h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card dashboard-card text-center">
+
+            <div class="card-body">
+
+                <h6>Resolved Bugs</h6>
+
+                <h1>{{ resolved_bugs }}</h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

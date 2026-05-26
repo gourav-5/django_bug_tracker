@@ -1,0 +1,281 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h2 class="fw-bold mb-0">Bug Repository</h2>
+        <small class="text-muted">
+            Manage and track project issues
+        </small>
+    </div>
+
+    <a href="{% url 'create_bug' %}"
+       class="btn btn-success">
+        + Create Bug
+    </a>
+
+</div>
+
+
+<div class="card shadow-sm border-0 mb-4">
+
+    <div class="card-body">
+
+        <form method="get">
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+
+                    <input
+                        type="text"
+                        name="search"
+                        value="{{ request.GET.search }}"
+                        class="form-control"
+                        placeholder="Search bug title...">
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <select
+                        name="priority"
+                        class="form-select">
+
+                        <option value="">
+                            All Priorities
+                        </option>
+
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <select
+                        name="status"
+                        class="form-select">
+
+                        <option value="">
+                            All Statuses
+                        </option>
+
+                        <option value="Open">Open</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Testing">Testing</option>
+                        <option value="Resolved">Resolved</option>
+                        <option value="Closed">Closed</option>
+
+                    </select>
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button
+                        class="btn btn-primary w-100">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<div class="card shadow-sm border-0">
+
+    <div class="table-responsive">
+
+        <table class="table table-hover align-middle mb-0">
+
+            <thead class="table-dark">
+
+                <tr>
+
+                    <th>Bug Title</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Reporter</th>
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% for bug in bugs %}
+
+                <tr class="clickable-row"
+                    data-href="{% url 'bug_detail' bug.id %}">
+
+                    <td>
+
+                        <strong>
+                            {{ bug.title }}
+                        </strong>
+
+                    </td>
+
+                    <td>
+
+                        {% if bug.priority == 'Critical' %}
+                            <span class="badge bg-danger">
+                                Critical
+                            </span>
+
+                        {% elif bug.priority == 'High' %}
+                            <span class="badge bg-warning text-dark">
+                                High
+                            </span>
+
+                        {% elif bug.priority == 'Medium' %}
+                            <span class="badge bg-info text-dark">
+                                Medium
+                            </span>
+
+                        {% else %}
+                            <span class="badge bg-secondary">
+                                Low
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {% if bug.status == 'Open' %}
+                            <span class="badge bg-danger">
+                                Open
+                            </span>
+
+                        {% elif bug.status == 'In Progress' %}
+                            <span class="badge bg-warning text-dark">
+                                In Progress
+                            </span>
+
+                        {% elif bug.status == 'Testing' %}
+                            <span class="badge bg-info text-dark">
+                                Testing
+                            </span>
+
+                        {% elif bug.status == 'Resolved' %}
+                            <span class="badge bg-success">
+                                Resolved
+                            </span>
+
+                        {% elif bug.status == 'Closed' %}
+                            <span class="badge bg-dark">
+                                Closed
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        {{ bug.reporter.username }}
+
+                    </td>
+
+                    <td>
+
+                        <a href="{% url 'edit_bug' bug.id %}"
+                           class="btn btn-warning btn-sm">
+
+                            Edit
+
+                        </a>
+
+                        <a href="{% url 'delete_bug' bug.id %}"
+                           class="btn btn-danger btn-sm">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+            {% empty %}
+
+                <tr>
+
+                    <td colspan="5"
+                        class="text-center p-5">
+
+                        <h5 class="text-muted">
+                            No bugs found
+                        </h5>
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+<script>
+
+document.addEventListener(
+    'DOMContentLoaded',
+    function() {
+
+        const rows =
+            document.querySelectorAll(
+                '.clickable-row'
+            );
+
+        rows.forEach(function(row) {
+
+            row.addEventListener(
+                'click',
+                function(e) {
+
+                    if (
+                        e.target.tagName !== 'A' &&
+                        e.target.tagName !== 'BUTTON'
+                    ) {
+
+                        window.location =
+                            this.dataset.href;
+
+                    }
+
+                }
+            );
+
+        });
+
+    }
+);
+
+</script>
+
+{% endblock %}

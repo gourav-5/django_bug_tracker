@@ -1,0 +1,142 @@
+/* ---------- Global ---------- */
+
+body{
+    background:#f8fafc;
+    color:#0f172a;
+    font-family:Inter,Segoe UI,sans-serif;
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar{
+    background:#111827 !important;
+    box-shadow:0 4px 20px rgba(0,0,0,.08);
+}
+
+.navbar-brand{
+    font-weight:700;
+    letter-spacing:.3px;
+}
+
+/* ---------- Cards ---------- */
+
+.card{
+    border:none;
+    border-radius:16px;
+    background:#ffffff;
+    box-shadow:
+        0 1px 3px rgba(0,0,0,.05),
+        0 8px 24px rgba(0,0,0,.05);
+}
+
+/* ---------- Tables ---------- */
+
+.table{
+    margin-bottom:0;
+}
+
+.table thead{
+    background:#0f172a;
+    color:white;
+}
+
+.table-hover tbody tr:hover{
+    background:#f1f5f9;
+}
+
+/* ---------- Clickable Rows ---------- */
+
+.clickable-row{
+    cursor:pointer;
+    transition:.15s ease;
+}
+
+.clickable-row:hover{
+    background:#eef2ff !important;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn{
+    border-radius:10px;
+    font-weight:500;
+}
+
+/* Primary */
+
+.btn-primary{
+    background:#4f46e5;
+    border:none;
+}
+
+.btn-primary:hover{
+    background:#4338ca;
+}
+
+/* Success */
+
+.btn-success{
+    background:#059669;
+    border:none;
+}
+
+.btn-success:hover{
+    background:#047857;
+}
+
+/* Danger */
+
+.btn-danger{
+    background:#dc2626;
+    border:none;
+}
+
+.btn-danger:hover{
+    background:#b91c1c;
+}
+
+/* Warning */
+
+.btn-warning{
+    background:#f59e0b;
+    border:none;
+    color:#111827;
+}
+
+.btn-warning:hover{
+    background:#d97706;
+    color:white;
+}
+
+/* ---------- Forms ---------- */
+
+.form-control,
+.form-select{
+    border-radius:10px;
+    border:1px solid #d1d5db;
+}
+
+.form-control:focus,
+.form-select:focus{
+    border-color:#4f46e5;
+    box-shadow:
+        0 0 0 3px rgba(79,70,229,.15);
+}
+
+/* ---------- Dashboard Cards ---------- */
+
+.dashboard-card{
+    transition:.2s ease;
+}
+
+.dashboard-card:hover{
+    transform:translateY(-4px);
+}
+
+/* ---------- Badges ---------- */
+
+.badge{
+    padding:.5rem .75rem;
+    border-radius:999px;
+    font-weight:500;
+}
